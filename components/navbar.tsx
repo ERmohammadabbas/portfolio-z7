@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Home, User, Code, Briefcase, FolderOpen, Award, Mail } from "lucide-react"
+import { Menu, Code, User, Briefcase, FolderOpen, Award, Mail, Users } from "lucide-react"
 import { motion } from "framer-motion"
 
 export function Navbar() {
@@ -11,149 +11,157 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState("home")
   const [isOpen, setIsOpen] = useState(false)
 
+  const navItems = [
+    { name: "Home", href: "#home", icon: User },
+    { name: "About", href: "#about", icon: User },
+    { name: "Skills", href: "#skills", icon: Code },
+    { name: "Experience", href: "#experience", icon: Briefcase },
+    { name: "Projects", href: "#projects", icon: FolderOpen },
+    { name: "Clients", href: "#clients", icon: Users },
+    { name: "Certifications", href: "#certifications", icon: Award },
+    { name: "Contact", href: "#contact", icon: Mail },
+  ]
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
-    }
 
-    const handleSectionChange = () => {
-      const sections = ["home", "about", "skills", "experience", "projects", "certifications", "contact"]
-      const scrollPosition = window.scrollY + 100
-
-      for (const section of sections) {
+      // Update active section based on scroll position
+      const sections = navItems.map((item) => item.href.substring(1))
+      const currentSection = sections.find((section) => {
         const element = document.getElementById(section)
         if (element) {
-          const offsetTop = element.offsetTop
-          const offsetHeight = element.offsetHeight
-
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section)
-            break
-          }
+          const rect = element.getBoundingClientRect()
+          return rect.top <= 100 && rect.bottom >= 100
         }
+        return false
+      })
+
+      if (currentSection) {
+        setActiveSection(currentSection)
       }
     }
 
     window.addEventListener("scroll", handleScroll)
-    window.addEventListener("scroll", handleSectionChange)
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-      window.removeEventListener("scroll", handleSectionChange)
-    }
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const navItems = [
-    { id: "home", label: "Home", icon: Home },
-    { id: "about", label: "About", icon: User },
-    { id: "skills", label: "Skills", icon: Code },
-    { id: "experience", label: "Experience", icon: Briefcase },
-    { id: "projects", label: "Projects", icon: FolderOpen },
-    { id: "certifications", label: "Certifications", icon: Award },
-    { id: "contact", label: "Contact", icon: Mail },
-  ]
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href)
     if (element) {
       element.scrollIntoView({ behavior: "smooth" })
+      setIsOpen(false)
     }
-    setIsOpen(false)
   }
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-lg border-b border-slate-200 dark:border-slate-700"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center space-x-2 cursor-pointer"
-              onClick={() => scrollToSection("home")}
-            >
-              <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">MA</span>
-              </div>
-              <span className="font-bold text-xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Mohd Abbas
-              </span>
-            </motion.div>
-
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
-              {navItems.map((item) => (
-                <Button
-                  key={item.id}
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => scrollToSection(item.id)}
-                  className={`relative px-4 py-2 transition-all duration-200 ${
-                    activeSection === item.id
-                      ? "text-blue-600 dark:text-blue-400"
-                      : "text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400"
-                  }`}
-                >
-                  <item.icon className="w-4 h-4 mr-2" />
-                  {item.label}
-                  {activeSection === item.id && (
-                    <motion.div
-                      layoutId="activeSection"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600"
-                      initial={false}
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </Button>
-              ))}
+    <motion.nav
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg border-b border-gray-200/20 dark:border-gray-700/20"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2">
+            <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-lg">MA</span>
             </div>
+            <div className="hidden sm:block">
+              <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Mohd Abbas
+              </h1>
+              <p className="text-xs text-gray-600 dark:text-gray-400">Full Stack Developer</p>
+            </div>
+          </motion.div>
 
-            {/* Mobile Menu Button */}
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center space-x-1">
+            {navItems.map((item, index) => (
+              <motion.button
+                key={item.name}
+                onClick={() => scrollToSection(item.href)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 relative ${
+                  activeSection === item.href.substring(1)
+                    ? "text-blue-600 dark:text-blue-400"
+                    : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                }`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {item.name}
+                {activeSection === item.href.substring(1) && (
+                  <motion.div
+                    layoutId="activeSection"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full"
+                    initial={false}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </motion.button>
+            ))}
+          </div>
+
+          {/* Mobile Menu */}
+          <div className="lg:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <SheetTrigger asChild className="lg:hidden">
-                <Button variant="ghost" size="sm">
-                  <Menu className="w-5 h-5" />
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="sm" className="p-2">
+                  <Menu className="w-6 h-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-80">
-                <div className="flex flex-col space-y-4 mt-8">
-                  <div className="flex items-center space-x-2 mb-8">
-                    <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                      <span className="text-white font-bold text-lg">MA</span>
+              <SheetContent side="right" className="w-80 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md">
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                      <span className="text-white font-bold">MA</span>
                     </div>
-                    <span className="font-bold text-xl">Mohd Abbas</span>
+                    <div>
+                      <h2 className="font-bold text-gray-900 dark:text-white">Mohd Abbas</h2>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">Full Stack Developer</p>
+                    </div>
                   </div>
+                </div>
 
-                  {navItems.map((item) => (
-                    <Button
-                      key={item.id}
-                      variant="ghost"
-                      onClick={() => scrollToSection(item.id)}
-                      className={`justify-start px-4 py-3 h-auto ${
-                        activeSection === item.id ? "bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400" : ""
+                <nav className="space-y-2">
+                  {navItems.map((item, index) => (
+                    <motion.button
+                      key={item.name}
+                      onClick={() => scrollToSection(item.href)}
+                      className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-all duration-300 ${
+                        activeSection === item.href.substring(1)
+                          ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border-l-4 border-blue-600"
+                          : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
                       }`}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                      whileHover={{ x: 5 }}
                     >
-                      <item.icon className="w-5 h-5 mr-3" />
-                      {item.label}
-                    </Button>
+                      <item.icon className="w-5 h-5" />
+                      <span className="font-medium">{item.name}</span>
+                    </motion.button>
                   ))}
+                </nav>
+
+                {/* Mobile Contact Info */}
+                <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+                  <div className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                    <div>📞 +91-9719601762</div>
+                    <div>📧 mohdabbas971960176@gmail.com</div>
+                    <div>📍 Fazalpur Khas, Najibabad, UP</div>
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>
           </div>
         </div>
-      </motion.nav>
-
-      {/* Spacer to prevent content from hiding behind fixed navbar */}
-      <div className="h-16"></div>
-    </>
+      </div>
+    </motion.nav>
   )
 }

@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Bot, Send, User, Minimize2, Maximize2, X, MessageCircle } from "lucide-react"
+import { MessageCircle, Send, X, User, Bot, Minimize2, Maximize2 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 interface Message {
@@ -25,7 +25,7 @@ export function AIChatbot() {
       id: "1",
       type: "bot",
       content:
-        "Hi! I'm Abbas AI Assistant 🤖 I can help you learn about Mohd Abbas's skills, projects, experience, and also solve real programming problems. What would you like to know?",
+        "Hi! I'm Abbas AI Assistant 🤖 I can help you learn about Mohd Abbas's skills, projects, experience, and also solve programming problems. What would you like to know?",
       timestamp: new Date(),
     },
   ])
@@ -70,8 +70,14 @@ export function AIChatbot() {
       {
         company: "Prodesk IT",
         role: "Backend Developer Intern",
-        duration: "June 2024 – August 2024",
+        duration: "June 2025 – August 2025",
         achievements: ["Developed scalable backend APIs", "Implemented secure authentication systems"],
+      },
+      {
+        company: "Prodigy InfoTech",
+        role: "Web Development Intern",
+        duration: "March 2024 – May 2024",
+        achievements: ["Created responsive web applications", "Built interactive user interfaces"],
       },
     ],
     projects: [
@@ -123,17 +129,33 @@ export function AIChatbot() {
       input.includes("social") ||
       input.includes("profile")
     ) {
-      return `You can reach Abbas at:\n📧 ${knowledgeBase.personal.email}\n📞 ${knowledgeBase.personal.phone}\n📍 ${knowledgeBase.personal.location}\n\n🔗 **Social Profiles:**\n• GitHub: ${knowledgeBase.personal.github}\n• LinkedIn: ${knowledgeBase.personal.linkedin}\n• GeeksforGeeks: ${knowledgeBase.personal.geeksforgeeks}`
+      return `You can reach Abbas at:
+📧 ${knowledgeBase.personal.email}
+📞 ${knowledgeBase.personal.phone}
+📍 ${knowledgeBase.personal.location}
+
+🔗 **Social Profiles:**
+• GitHub: ${knowledgeBase.personal.github}
+• LinkedIn: ${knowledgeBase.personal.linkedin}
+• GeeksforGeeks: ${knowledgeBase.personal.geeksforgeeks}`
     }
 
     // Skills queries
     if (input.includes("skill") || input.includes("technology") || input.includes("tech stack")) {
-      return `Abbas has expertise in:\n\n🐍 **Languages**: ${knowledgeBase.skills.languages.join(", ")}\n\n🌐 **Web Development**: ${knowledgeBase.skills.webDev.join(", ")}\n\n🤖 **AI/ML**: ${knowledgeBase.skills.aiMl.join(", ")}\n\n⚙️ **DevOps & Tools**: ${knowledgeBase.skills.devOps.join(", ")}`
+      return `Abbas has expertise in:
+
+🐍 **Languages**: ${knowledgeBase.skills.languages.join(", ")}
+
+🌐 **Web Development**: ${knowledgeBase.skills.webDev.join(", ")}
+
+🤖 **AI/ML**: ${knowledgeBase.skills.aiMl.join(", ")}
+
+⚙️ **DevOps & Tools**: ${knowledgeBase.skills.devOps.join(", ")}`
     }
 
     // Experience queries
     if (input.includes("experience") || input.includes("internship") || input.includes("work")) {
-      let response = "Abbas has completed 2 internships:\n\n"
+      let response = "Abbas has completed 3 internships (4 months total experience):\n\n"
       knowledgeBase.experience.forEach((exp, index) => {
         response += `${index + 1}. **${exp.role}** at **${exp.company}** (${exp.duration})\n`
         exp.achievements.forEach((achievement) => {
@@ -164,21 +186,6 @@ export function AIChatbot() {
 
     if (input.includes("machine learning") || input.includes("ml") || input.includes("ai")) {
       return "Abbas has strong ML expertise! He can help with:\n\n🔍 **Data Analysis**: Pandas, NumPy, data preprocessing\n📊 **Visualization**: Matplotlib, Seaborn\n🤖 **Algorithms**: SVM, Random Forest, Neural Networks\n🎯 **Projects**: Diabetes prediction (83.12% accuracy)\n👁️ **Computer Vision**: OpenCV, face recognition\n\nWhat ML problem are you working on?"
-    }
-
-    // Database queries
-    if (input.includes("database") || input.includes("sql")) {
-      return "Abbas can help with database concepts:\n\n• **SQL Queries**: SELECT, JOIN, aggregations\n• **Database Design**: Normalization, relationships\n• **Django ORM**: Models, queries, migrations\n• **PostgreSQL**: Advanced features, optimization\n\nHe's HackerRank SQL certified! What database question do you have?"
-    }
-
-    // React/Frontend
-    if (input.includes("react") || input.includes("frontend") || input.includes("javascript")) {
-      return "Abbas builds modern frontends with:\n\n⚛️ **React.js**: Components, hooks, state management\n🎨 **Styling**: CSS3, Bootstrap, responsive design\n🔗 **Integration**: REST API consumption\n📱 **Mobile**: Responsive, mobile-first design\n\nWhat frontend challenge are you facing?"
-    }
-
-    // Career advice
-    if (input.includes("career") || input.includes("advice") || input.includes("learning")) {
-      return "Based on Abbas's journey:\n\n📚 **Learning Path**: Start with Python → Web frameworks → AI/ML\n💼 **Experience**: Apply for internships early, build projects\n🏆 **Practice**: Solve 250+ DSA problems like Abbas\n🚀 **Projects**: Build full-stack applications\n🤝 **Network**: Contribute to open source\n\nWhat specific career guidance do you need?"
     }
 
     // Default responses

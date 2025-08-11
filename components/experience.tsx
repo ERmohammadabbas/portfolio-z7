@@ -2,54 +2,78 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Building, Calendar, TrendingUp, CheckCircle } from "lucide-react"
+import { Calendar, MapPin, Building, TrendingUp, Award, Users } from "lucide-react"
 import { motion } from "framer-motion"
 
 export function Experience() {
   const experiences = [
     {
-      title: "Software Development Engineer Intern",
       company: "Bluestock Fintech",
-      duration: "Dec 2024 – Feb 2025",
+      role: "Software Development Engineer Intern",
+      duration: "December 2024 - February 2025",
+      location: "Remote",
+      type: "Internship",
+      logo: "BF",
       color: "blue",
-      description: "Full-stack development in fintech domain with focus on performance optimization",
+      description: "Full-stack development with Django and React integration, building scalable fintech solutions.",
       achievements: [
         "Built REST APIs with 20% faster response times",
         "Optimized application performance by 40% load time improvement",
-        "Collaborated in Agile environment with code reviews",
+        "Worked in Agile environment with code reviews",
+        "Integrated Django backend with React frontend",
+        "Implemented secure authentication and authorization",
       ],
-      technologies: ["Django", "React.js", "REST APIs", "Performance Optimization", "Agile"],
-      responsibilities: [
-        "Django + React integration for full-stack development",
-        "RESTful API design and implementation",
-        "Database optimization and query performance tuning",
-        "Code reviews and collaborative development practices",
-      ],
+      technologies: ["Django", "React.js", "PostgreSQL", "REST API", "Git", "Agile"],
     },
     {
-      title: "Backend Developer Intern",
       company: "Prodesk IT",
-      duration: "June 2024 – August 2024",
+      role: "Backend Developer Intern",
+      duration: "June 2025 - August 2025",
+      location: "Remote",
+      type: "Internship",
+      logo: "PI",
       color: "green",
-      description: "Backend development focusing on server-side architecture and database management",
+      description: "Specialized in backend development, database optimization, and API development.",
       achievements: [
-        "Developed scalable backend APIs for web applications",
-        "Implemented secure authentication and authorization systems",
-        "Optimized database queries for improved performance",
+        "Developed robust backend APIs for web applications",
+        "Optimized database queries reducing response time by 30%",
+        "Implemented secure user authentication systems",
+        "Built RESTful services with proper error handling",
+        "Collaborated with frontend team for seamless integration",
       ],
-      technologies: ["Python", "Django", "PostgreSQL", "REST APIs", "Authentication"],
-      responsibilities: [
-        "Backend API development and maintenance",
-        "Database design and optimization",
-        "Security implementation and testing",
-        "Integration with frontend applications",
+      technologies: ["Python", "Django", "MySQL", "REST API", "Postman", "Git"],
+    },
+    {
+      company: "Prodigy InfoTech",
+      role: "Web Development Intern",
+      duration: "March 2024 - May 2024",
+      location: "Remote",
+      type: "Internship",
+      logo: "PT",
+      color: "purple",
+      description: "Front-end and full-stack web development using modern technologies and frameworks.",
+      achievements: [
+        "Created responsive web applications using HTML, CSS, JavaScript",
+        "Developed interactive user interfaces with modern design",
+        "Implemented client-side form validation and user experience",
+        "Built portfolio websites and landing pages",
+        "Learned best practices in web development",
       ],
+      technologies: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "jQuery", "Responsive Design"],
     },
   ]
 
+  const stats = [
+    { label: "Total Experience", value: "4 Months", icon: Calendar },
+    { label: "Companies", value: "3", icon: Building },
+    { label: "Projects Delivered", value: "8+", icon: TrendingUp },
+    { label: "Certifications", value: "4", icon: Award },
+  ]
+
   return (
-    <section id="experience" className="py-20 px-4">
-      <div className="container mx-auto max-w-6xl">
+    <section className="py-20 px-4 bg-slate-50 dark:bg-slate-900">
+      <div className="container mx-auto max-w-7xl">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,81 +83,147 @@ export function Experience() {
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Professional Experience</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Building scalable solutions and optimizing performance in fast-paced environments
+            Journey through internships and professional roles, building expertise in full-stack development and AI/ML
           </p>
         </motion.div>
 
-        {experiences.map((exp, index) => (
-          <motion.div
-            key={exp.company}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: index * 0.2 }}
-            viewport={{ once: true }}
-            className="mb-8 last:mb-0"
-          >
-            <Card className={`hover:shadow-xl transition-shadow duration-300 border-l-4 border-l-${exp.color}-500`}>
-              <CardHeader>
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-12 h-12 bg-${exp.color}-100 dark:bg-${exp.color}-900 rounded-lg flex items-center justify-center`}
-                    >
-                      <Building className={`w-6 h-6 text-${exp.color}-600 dark:text-${exp.color}-400`} />
-                    </div>
-                    <div>
-                      <CardTitle className="text-xl">{exp.title}</CardTitle>
-                      <p className={`text-lg font-semibold text-${exp.color}-600 dark:text-${exp.color}-400`}>
-                        {exp.company}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Calendar className="w-4 h-4" />
-                    <span className="font-medium">{exp.duration}</span>
-                  </div>
+        {/* Stats */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
+        >
+          {stats.map((stat, index) => (
+            <Card key={index} className="text-center border-0 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
+                  <stat.icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <p className="text-muted-foreground">{exp.description}</p>
+                <div className="text-2xl font-bold mb-1">{stat.value}</div>
+                <div className="text-sm text-muted-foreground">{stat.label}</div>
+              </CardContent>
+            </Card>
+          ))}
+        </motion.div>
 
-                <div className="flex flex-wrap gap-2">
-                  {exp.technologies.map((tech) => (
-                    <Badge key={tech} variant="secondary">
-                      {tech}
+        {/* Experience Timeline */}
+        <div className="space-y-8">
+          {experiences.map((exp, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              viewport={{ once: true }}
+            >
+              <Card className="hover:shadow-xl transition-all duration-300 border-l-4 border-l-blue-500">
+                <CardHeader>
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <div
+                        className={`w-16 h-16 bg-${exp.color}-100 dark:bg-${exp.color}-900 rounded-lg flex items-center justify-center`}
+                      >
+                        <span className={`text-${exp.color}-600 dark:text-${exp.color}-400 font-bold text-lg`}>
+                          {exp.logo}
+                        </span>
+                      </div>
+                      <div>
+                        <CardTitle className="text-xl mb-2">{exp.role}</CardTitle>
+                        <h3 className="text-lg font-semibold text-muted-foreground">{exp.company}</h3>
+                      </div>
+                    </div>
+                    <Badge variant="secondary" className="ml-4">
+                      {exp.type}
                     </Badge>
-                  ))}
-                </div>
+                  </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-4">
-                    <h4 className="font-semibold flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
+                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mt-4">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4" />
+                      <span>{exp.duration}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4" />
+                      <span>{exp.location}</span>
+                    </div>
+                  </div>
+                </CardHeader>
+
+                <CardContent className="space-y-6">
+                  <p className="text-muted-foreground">{exp.description}</p>
+
+                  {/* Key Achievements */}
+                  <div>
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <TrendingUp className="w-4 h-4 text-green-600" />
                       Key Achievements
                     </h4>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
-                      {exp.achievements.map((achievement, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <TrendingUp className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                    <ul className="space-y-2">
+                      {exp.achievements.map((achievement, achievementIndex) => (
+                        <li key={achievementIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
                           {achievement}
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Technologies & Responsibilities</h4>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
-                      {exp.responsibilities.map((resp, idx) => (
-                        <li key={idx}>• {resp}</li>
+                  {/* Technologies */}
+                  <div>
+                    <h4 className="font-semibold mb-3">Technologies Used</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.technologies.map((tech, techIndex) => (
+                        <Badge key={techIndex} variant="outline" className="text-xs">
+                          {tech}
+                        </Badge>
                       ))}
-                    </ul>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Education Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="mt-16"
+        >
+          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 border-none">
+            <CardContent className="p-8">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                    <Users className="w-8 h-8 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold">B.Tech in Computer Science Engineering</h3>
+                    <p className="text-muted-foreground">Dev Bhoomi Uttarakhand University</p>
+                    <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
+                      <div className="flex items-center gap-1">
+                        <Calendar className="w-4 h-4" />
+                        <span>2022 - 2026</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        <span>Dehradun, Uttarakhand</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        ))}
+                <Badge variant="secondary" className="bg-green-100 text-green-800">
+                  In Progress
+                </Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     </section>
   )

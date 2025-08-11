@@ -4,8 +4,10 @@ import { About } from "@/components/about"
 import { Skills } from "@/components/skills"
 import { Experience } from "@/components/experience"
 import { Projects } from "@/components/projects"
+import { Clients } from "@/components/clients"
 import { Certifications } from "@/components/certifications"
 import { Contact } from "@/components/contact"
+import { Footer } from "@/components/footer"
 import { AIChatbot } from "@/components/ai-chatbot"
 
 export default function Home() {
@@ -28,6 +30,9 @@ export default function Home() {
         <section id="projects">
           <Projects />
         </section>
+        <section id="clients">
+          <Clients />
+        </section>
         <section id="certifications">
           <Certifications />
         </section>
@@ -36,6 +41,7 @@ export default function Home() {
         </section>
         <AIChatbot />
       </main>
+      <Footer />
     </>
   )
 }
