@@ -196,7 +196,9 @@ export function Footer() {
               <Button
                 variant="outline"
                 className="w-full border-white/20 text-white hover:bg-white/10 bg-transparent"
-                onClick={() => window.open("https://github.com/ERmohammadabbas/ERmohammadabbas", "_blank")}
+                onClick={() =>
+                  window.open("https://drive.google.com/file/d/1LNBQlpvheGscCF9HFU3PU4E3og-6McWj/view", "_blank")
+                }
               >
                 <Download className="w-4 h-4 mr-2" />
                 View Resume
