@@ -58,8 +58,8 @@ export function About() {
                   <Code className="w-6 h-6 text-green-600 dark:text-green-400" />
                 </div>
                 <h3 className="font-semibold mb-2">Experience</h3>
-                <p className="text-sm text-muted-foreground mb-2">2 Internships</p>
-                <p className="text-xs text-muted-foreground">Software Development</p>
+                <p className="text-sm text-muted-foreground mb-2">3 Internships</p>
+                <p className="text-xs text-muted-foreground">Completed</p>
                 <Badge variant="outline" className="mt-2">
                   Completed
                 </Badge>
