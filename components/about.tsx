@@ -18,9 +18,9 @@ export function About() {
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            A Python Full Stack Developer and AI Enthusiast with a passion for building intelligent, user-focused
-            applications. I specialize in developing scalable web platforms and AI-driven solutions that solve
-            real-world problems
+            Python Software Engineer crafting robust, scalable, and intelligent software solutions that power
+            innovation, enhance user experiences, and deliver measurable real-world impact across industries. I
+            specialize in developing scalable web platforms and AI-driven solutions that solve real-world problems.
           </p>
         </motion.div>
 

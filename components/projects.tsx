@@ -87,7 +87,9 @@ export function Projects() {
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-            A showcase of full-stack applications, AI/ML solutions, and innovative web technologies
+            A curated selection of impactful work demonstrating expertise in full-stack development, AI/ML integration,
+            and cutting-edge web technologies. Each project reflects a focus on scalability, performance, and delivering
+            real-world value through clean architecture, robust functionality, and intuitive user experiences.
           </p>
         </motion.div>
 

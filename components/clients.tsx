@@ -120,8 +120,10 @@ export function Clients() {
             </span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Trusted by companies across India for delivering high-quality web applications, AI solutions, and innovative
-            software projects.
+            Trusted by businesses across India to deliver high-quality web applications, AI-powered solutions, and
+            innovative software projects. Each collaboration is driven by a deep understanding of client needs, a
+            commitment to excellence, and a focus on creating solutions that deliver measurable results and lasting
+            impact.
           </p>
         </motion.div>
 
@@ -134,7 +136,7 @@ export function Clients() {
           className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16"
         >
           <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-2">15+</div>
+            <div className="text-3xl font-bold text-blue-600 mb-2">10+</div>
             <div className="text-gray-600 dark:text-gray-400">Projects Delivered</div>
           </div>
           <div className="text-center">

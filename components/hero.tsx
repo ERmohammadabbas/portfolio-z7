@@ -30,7 +30,7 @@ export function Hero() {
   const stats = [
     {
       label: "Projects",
-      value: "15+",
+      value: "10+",
       icon: Rocket,
       bgColor: "bg-blue-100 dark:bg-blue-900",
       iconColor: "text-blue-600 dark:text-blue-400",
@@ -89,10 +89,10 @@ export function Hero() {
                 transition={{ delay: 0.3 }}
                 className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 space-y-2"
               >
-                <p className="font-semibold text-gray-800 dark:text-gray-200">
-                  Python Full Stack Developer & AI Enthusiast
+                <p className="font-semibold text-gray-800 dark:text-gray-200">Python Software Engineer</p>
+                <p className="text-sm sm:text-base">
+                  Building scalable software solutions, intelligent applications, and high-performance systems
                 </p>
-                <p className="text-sm sm:text-base">Building scalable web applications and AI solutions</p>
               </motion.div>
             </div>
 

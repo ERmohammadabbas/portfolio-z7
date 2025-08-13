@@ -83,7 +83,10 @@ export function Experience() {
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Professional Experience</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Journey through internships and professional roles, building expertise in full-stack development and AI/ML
+            A dynamic journey of hands-on learning and impact, spanning 4 months across 3 diverse organizations. Gained
+            real-world expertise in full-stack development, AI/ML implementation, and building scalable,
+            high-performance solutions. Each role enhanced my problem-solving abilities, sharpened my technical stack,
+            and strengthened my adaptability in fast-paced, innovation-driven environments.
           </p>
         </motion.div>
 

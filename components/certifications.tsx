@@ -9,18 +9,6 @@ import { motion } from "framer-motion"
 export function Certifications() {
   const certifications = [
     {
-      title: "HackerRank SQL Certification",
-      issuer: "HackerRank",
-      date: "2024",
-      type: "Database",
-      level: "Advanced",
-      description: "Demonstrated proficiency in SQL with complex queries, joins, and database optimization.",
-      skills: ["SQL", "Database Design", "Query Optimization", "Data Analysis"],
-      logo: "HR",
-      color: "green",
-      credentialUrl: "#",
-    },
-    {
       title: "Bluestock Fintech Internship Certificate",
       issuer: "Bluestock Fintech",
       date: "February 2025",
@@ -30,7 +18,7 @@ export function Certifications() {
       skills: ["Django", "React.js", "REST API", "Full Stack Development"],
       logo: "BF",
       color: "blue",
-      credentialUrl: "#",
+      credentialUrl: "https://bluestock.in/hr/emp/",
     },
     {
       title: "Web Development Internship Certificate",
@@ -42,7 +30,19 @@ export function Certifications() {
       skills: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
       logo: "PI",
       color: "purple",
-      credentialUrl: "#",
+      credentialUrl: "https://drive.google.com/file/d/1fQoOvZRcZQo9m7x_xxxxxxxxxxxxx/view",
+    },
+    {
+      title: "HackerRank SQL Certification",
+      issuer: "HackerRank",
+      date: "2024",
+      type: "Database",
+      level: "Advanced",
+      description: "Demonstrated proficiency in SQL with complex queries, joins, and database optimization.",
+      skills: ["SQL", "Database Design", "Query Optimization", "Data Analysis"],
+      logo: "HR",
+      color: "green",
+      credentialUrl: "https://www.hackerrank.com/certificates/0c349d54614d",
     },
     {
       title: "GeeksforGeeks Achievement Rank 15",
@@ -54,7 +54,7 @@ export function Certifications() {
       skills: ["Data Structures", "Algorithms", "Problem Solving", "Competitive Programming"],
       logo: "GG",
       color: "orange",
-      credentialUrl: "https://www.geeksforgeeks.org/user/mohdabbas971960176/",
+      credentialUrl: "https://auth.geeksforgeeks.org/user/mohd abbas",
     },
   ]
 
