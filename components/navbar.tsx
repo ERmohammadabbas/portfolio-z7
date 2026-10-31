@@ -4,15 +4,26 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Menu, Code, User, Briefcase, FolderOpen, Award, Mail, Users, Sun, Moon } from "lucide-react"
-import { useTheme } from "next-themes"
 import { motion } from "framer-motion"
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
   const [isOpen, setIsOpen] = useState(false)
-  const { resolvedTheme, setTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
+  const [isDark, setIsDark] = useState(false)
+
+  useEffect(() => {
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+    const dark = document.documentElement.classList.contains("dark") || prefersDark
+    document.documentElement.classList.toggle("dark", dark)
+    setIsDark(dark)
+  }, [])
+
+  const toggleTheme = () => {
+    const nextIsDark = !isDark
+    document.documentElement.classList.toggle("dark", nextIsDark)
+    setIsDark(nextIsDark)
+  }
 
   const navItems = [
     { name: "Home", href: "#home", icon: User },
@@ -109,7 +120,7 @@ export function Navbar() {
             ))}
           </div>
 
-          <Button variant="ghost" size="sm" className="p-2 mr-2" onClick={() => setTheme(isDark ? "light" : "dark")} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}>
+          <Button variant="ghost" size="sm" className="p-2 mr-2" onClick={toggleTheme} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}>
             {isDark ? <Sun data-icon="inline-start" /> : <Moon data-icon="inline-start" />}
           </Button>
 
