@@ -6,7 +6,7 @@ import { GraduationCap, Code, Trophy, Target } from "lucide-react"
 import { motion } from "framer-motion"
 
 const highlights = [
-  { title: "Education", value: "B.Tech in CSE", detail: "Dev Bhoomi Uttarakhand University · 2022–2026", badge: "In Progress", icon: GraduationCap, color: "blue" },
+  { title: "Education", value: "B.Tech in CSE", detail: "Dev Bhoomi Uttarakhand University · 2022–2026", badge: "Done", icon: GraduationCap, color: "blue" },
   { title: "Experience", value: "1.5+ Years", detail: "Full-stack development and software engineering", badge: "2 Roles", icon: Code, color: "green" },
   { title: "Problem Solving", value: "400+ Problems", detail: "LeetCode, GeeksforGeeks, and HackerRank", badge: "Rank 15 at DBUU", icon: Trophy, color: "purple" },
   { title: "Focus Areas", value: "Backend & AI", detail: "Django, APIs, cloud, automation, and intelligent systems", badge: "Specialized", icon: Target, color: "orange" },

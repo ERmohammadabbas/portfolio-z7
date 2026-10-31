@@ -45,7 +45,7 @@ export function Hero() {
       textColor: "text-purple-900 dark:text-purple-100",
     },
     {
-      label: "Intern Experience",
+      label: "Experience",
       value: "1.5+ Years",
       icon: Brain,
       bgColor: "bg-green-100 dark:bg-green-900",
