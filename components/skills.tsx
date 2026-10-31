@@ -52,7 +52,7 @@ export function Skills() {
       icon: Brain,
       color: "purple",
       skills: [
-        { name: "TensorFlow", level: 80, key: "tensorflow", description: "Deep learning, neural networks" },
+        { name: "FastAPI", level: 80, key: "flask", description: "High-performance APIs and backend services" },
         { name: "Scikit-learn", level: 85, key: "sklearn", description: "Machine learning algorithms, data analysis" },
         { name: "OpenCV", level: 75, key: "opencv", description: "Computer vision, image processing" },
         { name: "Pandas/NumPy", level: 90, key: "pandas", description: "Data manipulation, numerical computing" },
@@ -159,7 +159,16 @@ export function Skills() {
       color: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
       level: 75,
     },
-    { name: "GCP", icon: "🌤️", color: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200", level: 70 },
+    { name: "FastAPI", icon: "API", color: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200", level: 80 },
+    { name: "PostgreSQL", icon: "DB", color: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200", level: 80 },
+    { name: "MongoDB", icon: "DB", color: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200", level: 75 },
+    { name: "Kubernetes", icon: "K8s", color: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200", level: 70 },
+    { name: "Prometheus", icon: "MON", color: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200", level: 70 },
+    { name: "Grafana", icon: "OBS", color: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200", level: 70 },
+    { name: "Celery", icon: "JOB", color: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200", level: 70 },
+    { name: "Kafka", icon: "MQ", color: "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200", level: 65 },
+    { name: "LangChain", icon: "AI", color: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200", level: 70 },
+    { name: "RAG", icon: "AI", color: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200", level: 70 },
   ]
 
   useEffect(() => {

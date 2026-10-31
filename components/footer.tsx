@@ -232,7 +232,7 @@ export function Footer() {
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="text-gray-400 text-xs">Last updated: January 2025</span>
+              <span className="text-gray-400 text-xs">Last updated: October 2026</span>
               <Button
                 variant="ghost"
                 size="sm"

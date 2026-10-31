@@ -46,7 +46,7 @@ export function Hero() {
     },
     {
       label: "Intern Experience",
-      value: "1.6 Years",
+      value: "1.5+ Years",
       icon: Brain,
       bgColor: "bg-green-100 dark:bg-green-900",
       iconColor: "text-green-600 dark:text-green-400",
