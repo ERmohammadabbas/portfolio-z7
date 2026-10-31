@@ -3,203 +3,25 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Github, ExternalLink, ShoppingCart, Bot, Video, Activity, School, Camera } from "lucide-react"
+import { Github, ExternalLink, ShoppingCart, Bot, Video, Activity, School, Camera, BriefcaseBusiness, Globe, HeartPulse, Mail } from "lucide-react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 
+const projects = [
+  { title: "BellsCRM – NDIS Care Management Platform", description: "Multi-tenant SaaS platform for Australian NDIS providers, centralizing participant records, progress notes, incident reports, risk assessments, and compliance data. Includes granular role-based access, caseload workflows, workforce compliance alerts, and Basic, Pro, and Elite subscriptions.", icon: HeartPulse, tags: ["Python", "Django", "REST APIs", "MySQL", "Docker", "Kubernetes", "Prometheus", "Grafana"], features: ["Multi-tenant NDIS SaaS", "Role-based access control", "Compliance dashboard", "Subscription plans"], image: "/placeholder-buqv8.png" },
+  { title: "MVP Hiring Platform", description: "Recruitment-as-a-Service MVP focused on entry-level hiring, delivering curated candidate shortlists instead of large CV datasets. Research-driven workflows help HR teams receive verified candidates within 48 hours.", icon: BriefcaseBusiness, tags: ["Django", "REST APIs", "MySQL", "AI/Automation"], features: ["Candidate shortlisting", "Role matching", "Automated filtering", "Recruiter workflows"], image: "/school-management-dashboard.png" },
+  { title: "Codigo Mantra Website", description: "Dynamic corporate website with CMS-driven modules and administrator-managed content. Google Calendar and Zoho Meeting integrations support real-time availability, automated bookings, and meeting-link generation.", icon: Globe, tags: ["Django", "AWS S3", "Zoho API", "Google Calendar API", "Redis"], features: ["CMS-driven content", "Automated bookings", "Meeting-link generation", "Production hosting"], image: "/placeholder-dnxfj.png" },
+  { title: "My Way Support Tasmania", description: "Responsive NDIS support platform showcasing accessible disability services and support pathways, with service modules for Support Coordination, Community Access, Accommodation, and Home & Living.", icon: HeartPulse, tags: ["Django", "JavaScript", "HTML", "CSS"], features: ["Service modules", "Client enquiries", "Feedback and complaints", "Accessible interface"], image: "/placeholder.jpg" },
+  { title: "Fresher Mail – AI Email Assistant", description: "AI-powered Email Assistant with face recognition and voice authentication for secure, passwordless access. Transformer-based NLP models support summarization, sentiment analysis, and intent detection with real-time voice-controlled email operations.", icon: Mail, tags: ["Python", "React.js", "OpenCV", "TensorFlow", "Keras", "Hugging Face"], features: ["Face and voice authentication", "WebSocket interaction", "Email summarization", "80% processing improvement"], image: "/ai-chatbot-interface.png" },
+  { title: "E-commerce Website", description: "Full-stack responsive e-commerce platform with React frontend and Django backend, including authentication, product browsing, cart, wishlist, and secure payment integration.", icon: ShoppingCart, tags: ["React", "Django", "PostgreSQL", "Stripe", "REST API"], features: ["Product ratings & reviews", "Admin panel", "Mobile responsive", "Secure payments"], image: "/ecommerce-website-interface.png" },
+  { title: "AI Chatbot Portfolio Assistant", description: "AI-powered chatbot acting as a personal portfolio assistant, answering questions about skills, projects, and experience with natural language interaction.", icon: Bot, tags: ["AI", "React", "Flask", "NLP", "Chat UI"], features: ["Natural language queries", "Resume downloads", "Email triggering", "Real-time responses"], image: "/ai-chatbot-interface.png" },
+  { title: "Video Conferencing App", description: "Real-time video conferencing platform with screen sharing, chat, and multiple participants using WebRTC and Socket.IO.", icon: Video, tags: ["WebRTC", "Socket.IO", "Node.js", "React", "Real-time"], features: ["Screen sharing", "Private rooms", "Multi-participant", "Real-time chat"], image: "/video-conferencing-app.png" },
+  { title: "Diabetes Prediction System", description: "Machine learning model using the Pima Diabetes Dataset with multiple algorithms for healthcare diagnostics.", icon: Activity, tags: ["Python", "Sklearn", "Pandas", "Matplotlib", "ML"], features: ["83.12% accuracy", "Multiple ML models", "EDA visualization", "Healthcare focused"], image: "/diabetes-prediction-dashboard.png" },
+  { title: "School Management System", description: "Django-based school management system with role-based access for Admin, Teacher, and Student, automated notifications, and mobile compatibility.", icon: School, tags: ["Django", "SQLite", "REST API", "Role-based Auth"], features: ["Multi-role dashboard", "Automated notifications", "Mobile compatible"], image: "/school-management-dashboard.png" },
+  { title: "Face Guard Attendance System", description: "Facial recognition attendance system built with OpenCV and Flask, featuring secure login and real-time recognition.", icon: Camera, tags: ["OpenCV", "Flask", "Python", "Face Recognition"], features: ["99% accuracy", "Under 1s recognition", "Secure authentication"], image: "/face-recognition-system.png" },
+]
+
 export function Projects() {
-  const projects = [
-    {
-      title: "E-commerce Website",
-      description:
-        "Full-stack responsive e-commerce platform with React frontend and Django backend. Features user authentication, product browsing, cart, wishlist, and secure Stripe payment integration.",
-      icon: ShoppingCart,
-      color: "green",
-      tags: ["React", "Django", "PostgreSQL", "Stripe", "REST API"],
-      features: ["Product ratings & reviews", "Admin panel", "Mobile responsive", "Secure payments"],
-      image: "/ecommerce-website-interface.png",
-    },
-    {
-      title: "AI Chatbot Portfolio Assistant",
-      description:
-        "AI-powered chatbot that acts as a personal portfolio assistant, answering questions about skills, projects, and experience using OpenAI GPT-4 API.",
-      icon: Bot,
-      color: "purple",
-      tags: ["OpenAI API", "React", "Flask", "NLP", "Chat UI"],
-      features: ["Natural language queries", "Resume downloads", "Email triggering", "Real-time responses"],
-      image: "/ai-chatbot-interface.png",
-    },
-    {
-      title: "Video Conferencing App",
-      description:
-        "Real-time video conferencing platform with screen sharing, chat, and multiple participants using WebRTC and Socket.IO for seamless communication.",
-      icon: Video,
-      color: "blue",
-      tags: ["WebRTC", "Socket.IO", "Node.js", "React", "Real-time"],
-      features: ["Screen sharing", "Private rooms", "Multi-participant", "Real-time chat"],
-      image: "/video-conferencing-app.png",
-    },
-    {
-      title: "Diabetes Prediction System",
-      description:
-        "Machine learning model using Pima Diabetes Dataset with multiple algorithms (SVM, KNN, LR, RF, DT). Achieved 83.12% accuracy with SVM for healthcare diagnostics.",
-      icon: Activity,
-      color: "red",
-      tags: ["Python", "Sklearn", "Pandas", "Matplotlib", "ML"],
-      features: ["83.12% accuracy", "Multiple ML models", "EDA visualization", "Healthcare focused"],
-      image: "/diabetes-prediction-dashboard.png",
-    },
-    {
-      title: "School Management System",
-      description:
-        "Django-based comprehensive school management system with role-based access for Admin, Teacher, and Student. Features automated notifications and mobile compatibility.",
-      icon: School,
-      color: "indigo",
-      tags: ["Django", "SQLite", "REST API", "Role-based Auth"],
-      features: ["Multi-role dashboard", "Automated notifications", "90% admin efficiency", "Mobile compatible"],
-      image: "/school-management-dashboard.png",
-    },
-    {
-      title: "Face Guard Attendance System",
-      description:
-        "Facial recognition attendance system with 99% accuracy under 1 second. Built with OpenCV and Flask, featuring secure login and real-time recognition.",
-      icon: Camera,
-      color: "orange",
-      tags: ["OpenCV", "Flask", "Python", "Face Recognition"],
-      features: ["99% accuracy", "Under 1s recognition", "5K+ face logs", "Secure authentication"],
-      image: "/face-recognition-system.png",
-    },
-  ]
-
-  const handleGitHubRedirect = () => {
-    window.open("https://github.com/ERmohammadabbas/ERmohammadabbas", "_blank")
-  }
-
-  return (
-    <section id="projects" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900">
-      <div className="container mx-auto max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-            A curated selection of impactful work demonstrating expertise in full-stack development, AI/ML integration,
-            and cutting-edge web technologies. Each project reflects a focus on scalability, performance, and delivering
-            real-world value through clean architecture, robust functionality, and intuitive user experiences.
-          </p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="h-full hover:shadow-xl transition-all duration-300 group">
-                <div className="relative overflow-hidden">
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    width={400}
-                    height={200}
-                    className="w-full h-40 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div
-                    className={`absolute top-3 sm:top-4 left-3 sm:left-4 w-8 h-8 sm:w-10 sm:h-10 bg-${project.color}-100 dark:bg-${project.color}-900 rounded-lg flex items-center justify-center`}
-                  >
-                    <project.icon
-                      className={`w-4 h-4 sm:w-5 sm:h-5 text-${project.color}-600 dark:text-${project.color}-400`}
-                    />
-                  </div>
-                </div>
-
-                <CardHeader className="p-4 sm:p-6">
-                  <CardTitle className="text-lg sm:text-xl group-hover:text-primary transition-colors">
-                    {project.title}
-                  </CardTitle>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
-                </CardHeader>
-
-                <CardContent className="space-y-4 p-4 sm:p-6 pt-0">
-                  <div className="flex flex-wrap gap-1">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  <div className="space-y-2">
-                    <h4 className="font-semibold text-sm">Key Features:</h4>
-                    <ul className="text-xs text-muted-foreground space-y-1">
-                      {project.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-2">
-                          <div className="w-1 h-1 bg-primary rounded-full flex-shrink-0"></div>
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex gap-2 pt-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="flex-1 bg-transparent hover:bg-primary hover:text-primary-foreground transition-colors text-xs sm:text-sm"
-                      onClick={handleGitHubRedirect}
-                    >
-                      <Github className="w-3 h-3 mr-1" />
-                      Code
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-xs sm:text-sm"
-                      onClick={handleGitHubRedirect}
-                    >
-                      <ExternalLink className="w-3 h-3 mr-1" />
-                      Demo
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
-          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 border-none max-w-2xl mx-auto">
-            <CardContent className="p-6 sm:p-8">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <Github className="w-6 h-6 sm:w-8 sm:h-8 text-gray-700 dark:text-gray-300" />
-                <h3 className="text-xl sm:text-2xl font-bold">Explore More Projects</h3>
-              </div>
-              <p className="text-muted-foreground mb-6 text-sm sm:text-base">
-                Visit my GitHub profile to see all my projects, contributions, and open source work.
-              </p>
-              <Button
-                className="bg-gradient-to-r from-gray-700 to-gray-900 hover:from-gray-800 hover:to-black text-white w-full sm:w-auto"
-                onClick={handleGitHubRedirect}
-              >
-                <Github className="w-4 h-4 mr-2" />
-                View All Projects on GitHub
-              </Button>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
-    </section>
-  )
+  const handleGitHubRedirect = () => window.open("https://github.com/ERmohammadabbas/ERmohammadabbas", "_blank", "noopener,noreferrer")
+  return <section id="projects" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-muted/30"><div className="container mx-auto max-w-7xl"><motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="text-center mb-12 sm:mb-16"><h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2><p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">A curated selection of impactful work demonstrating full-stack development, AI integration, and scalable production systems.</p></motion.div><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">{projects.map((project, index) => <motion.div key={project.title} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: index * 0.05 }} viewport={{ once: true }}><Card className="h-full hover:shadow-xl transition-all duration-300 group"><div className="relative overflow-hidden"><Image src={project.image} alt={project.title} width={400} height={200} className="w-full h-40 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-300" /><div className="absolute top-3 sm:top-4 left-3 sm:left-4 size-10 bg-background/90 rounded-lg flex items-center justify-center"><project.icon className="size-5 text-primary" /></div></div><CardHeader className="p-4 sm:p-6"><CardTitle className="text-lg sm:text-xl group-hover:text-primary transition-colors">{project.title}</CardTitle><p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p></CardHeader><CardContent className="flex flex-col gap-4 p-4 sm:p-6 pt-0"><div className="flex flex-wrap gap-1">{project.tags.map((tag) => <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>)}</div><div className="flex flex-col gap-2"><h4 className="font-semibold text-sm">Key Features:</h4><ul className="text-xs text-muted-foreground flex flex-col gap-1">{project.features.map((feature) => <li key={feature} className="flex items-center gap-2"><span className="size-1 bg-primary rounded-full shrink-0" />{feature}</li>)}</ul></div><div className="flex gap-2 pt-2"><Button size="sm" variant="outline" className="flex-1 bg-transparent text-xs sm:text-sm" onClick={handleGitHubRedirect}><Github data-icon="inline-start" />Code</Button><Button size="sm" className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-xs sm:text-sm" onClick={handleGitHubRedirect}><ExternalLink data-icon="inline-start" />Demo</Button></div></CardContent></Card></motion.div>)}</div><motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6 }} viewport={{ once: true }} className="text-center mt-12"><Card className="bg-primary/5 border-primary/10 max-w-2xl mx-auto"><CardContent className="p-6 sm:p-8"><div className="flex items-center justify-center gap-3 mb-4"><Github className="size-6 sm:size-8 text-muted-foreground" /><h3 className="text-xl sm:text-2xl font-bold">Explore More Projects</h3></div><p className="text-muted-foreground mb-6 text-sm sm:text-base">Visit my GitHub profile to see all my projects, contributions, and open source work.</p><Button className="bg-gradient-to-r from-gray-700 to-gray-900 text-white w-full sm:w-auto" onClick={handleGitHubRedirect}><Github data-icon="inline-start" />View All Projects on GitHub</Button></CardContent></Card></motion.div></div></section>
 }
