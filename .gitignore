@@ -1,0 +1,8 @@
+cat >> .gitignore <<'EOF'
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+!.env.example
+EOF
+config.bat
